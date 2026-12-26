@@ -136,6 +136,13 @@ define Device/friendlyarm_nanopi-r4s
   DEVICE_PACKAGES := kmod-r8169
 endef
 TARGET_DEVICES += friendlyarm_nanopi-r4s
+define Device/friendlyarm_nanopi-r4se
+  $(Device/rk3399)
+  DEVICE_VENDOR := FriendlyARM
+  DEVICE_MODEL := NanoPi R4SE
+  DEVICE_PACKAGES := kmod-r8169
+endef
+TARGET_DEVICES += friendlyarm_nanopi-r4se
 
 define Device/friendlyarm_nanopi-r4s-enterprise
   $(Device/rk3399)
