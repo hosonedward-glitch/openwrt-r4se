@@ -32,11 +32,15 @@ jobs:
 
           df -h
 
-      - name: Update pinned feeds
+     - name: Update pinned feeds
         run: |
           cp r4se-build/25.12.7/feeds.buildinfo feeds.conf
           ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          ./scripts/feeds install luci luci-ssl \
+            luci-app-firewall \
+            luci-app-package-manager \
+            luci-app-attendedsysupgrade \
+            attendedsysupgrade-common owut
 
       - name: Configure R4SE test build
         run: |
