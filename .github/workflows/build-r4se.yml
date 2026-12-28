@@ -32,7 +32,7 @@ jobs:
 
           df -h
 
-     - name: Update pinned feeds
+      - name: Update pinned feeds
         run: |
           cp r4se-build/25.12.7/feeds.buildinfo feeds.conf
           ./scripts/feeds update -a
