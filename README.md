@@ -1,108 +1,115 @@
-![OpenWrt logo](include/logo.png)
+# OpenWrt for NanoPi R4SE
 
-OpenWrt Project is a Linux operating system targeting embedded devices. Instead
-of trying to create a single, static firmware, OpenWrt provides a fully
-writable filesystem with package management. This frees you from the
-application selection and configuration provided by the vendor and allows you
-to customize the device through the use of packages to suit any application.
-For developers, OpenWrt is the framework to build an application without having
-to build a complete firmware around it; for users this means the ability for
-full customization, to use the device in ways never envisioned.
+Unofficial OpenWrt port for the FriendlyElec NanoPi R4SE,
+with eMMC support adapted from ImmortalWrt.
 
-Sunshine!
+基于 OpenWrt 官方发行版本，为 NanoPi R4SE
+移植 eMMC 支持的非官方固件项目。
 
-## Download
+## Firmware Information / 固件信息
 
-Built firmware images are available for many architectures and come with a
-package selection to be used as WiFi home router. To quickly find a factory
-image usable to migrate from a vendor stock firmware to OpenWrt, try the
-*Firmware Selector*.
+| Item | Value |
+| --- | --- |
+| Device | FriendlyElec NanoPi R4SE |
+| SoC | Rockchip RK3399 |
+| Architecture | ARM64 |
+| Target | rockchip/armv8 |
+| OpenWrt | 25.12.7 |
+| Linux kernel | 6.12.122 |
+| Branch | r4se-port |
+| Port commit | 5ecfd9f |
+| Reported revision | r33553-be3d18fc70 |
+| Build date | 2026-12-27 |
 
-* [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/)
+## Features / 主要功能
 
-If your device is supported, please follow the **Info** link to see install
-instructions or consult the support resources listed below.
+- NanoPi R4SE board support
+- eMMC boot and storage support
+- U-Boot board configuration
+- Linux device tree support
+- Ethernet interface and LED configuration
+- ext4 and squashfs firmware images
+- LuCI web management interface
 
-## 
+## Porting Changes / 移植修改
 
-An advanced user may require additional or specific package. (Toolchain, SDK, ...) For everything else than simple firmware download, try the wiki download page:
+The initial port modifies nine files in OpenWrt,
+with 148 insertions and one deletion.
 
-* [OpenWrt Wiki Download](https://openwrt.org/downloads)
+The changes include:
 
-## Development
+- U-Boot device tree and defconfig
+- Linux kernel device tree
+- Rockchip firmware image definition
+- Network interface configuration
+- LED configuration
+- Network interrupt affinity configuration
 
-To build your own firmware you need a GNU/Linux, BSD or macOS system (case
-sensitive filesystem required). Cygwin is unsupported because of the lack of a
-case sensitive file system.
+## Kernel Information / 内核信息
 
-### Requirements
+Kernel version: 6.12.122
 
-You need the following tools to compile OpenWrt, the package names vary between
-distributions. A complete list with distribution specific packages is found in
-the [Build System Setup](https://openwrt.org/docs/guide-developer/build-system/install-buildsystem)
-documentation.
+Kernel ABI hash of the released build:
 
-```
-binutils bzip2 diff find flex gawk gcc-6+ getopt grep install libc-dev libz-dev
-make4.1+ perl python3.7+ rsync subversion unzip which
-```
+    4efc194b1e2204eb1f0d7a0bab8995dc
 
-### Quickstart
+The firmware reports an upstream-style revision.
+This is a locally modified build, not an official
+unmodified OpenWrt image.
 
-1. Run `./scripts/feeds update -a` to obtain all the latest package definitions
-   defined in feeds.conf / feeds.conf.default
+Kernel module compatibility must be verified before
+installing packages from upstream repositories.
 
-2. Run `./scripts/feeds install -a` to install symlinks for all obtained
-   packages into package/feeds/
+## Build Information / 编译信息
 
-3. Run `make menuconfig` to select your preferred configuration for the
-   toolchain, target system & firmware packages.
+The configuration and feed revisions of the successful
+build are preserved in:
 
-4. Run `make` to build your firmware. This will download all sources, build the
-   cross-compile toolchain and then cross-compile the GNU/Linux kernel & all chosen
-   applications for your target system.
+    r4se-build/25.12.7/
 
-### Related Repositories
+Files:
 
-The main repository uses multiple sub-repositories to manage packages of
-different categories. All packages are installed via the OpenWrt package
-manager called `opkg`. If you're looking to develop the web interface or port
-packages to OpenWrt, please find the fitting repository below.
+- config.buildinfo
+- feeds.buildinfo
+- version.buildinfo
+- sha256sums
 
-* [LuCI Web Interface](https://github.com/openwrt/luci): Modern and modular
-  interface to control the device via a web browser.
+These files record the successful build configuration.
+Exact reproduction of the binary images has not yet
+been independently verified.
 
-* [OpenWrt Packages](https://github.com/openwrt/packages): Community repository
-  of ported packages.
+## Downloads / 固件下载
 
-* [OpenWrt Routing](https://github.com/openwrt/routing): Packages specifically
-  focused on (mesh) routing.
+Firmware images are available on the Releases page:
 
-* [OpenWrt Video](https://github.com/openwrt/video): Packages specifically
-  focused on display servers and clients (Xorg and Wayland).
+https://github.com/hosonedward-glitch/openwrt-r4se/releases
 
-## Support Information
+Always verify SHA256 checksums before flashing.
+Back up existing configuration and storage data first.
 
-For a list of supported devices see the [OpenWrt Hardware Database](https://openwrt.org/supported_devices)
+Only use these images on the intended NanoPi R4SE device.
+Automatic upgrades from upstream should not be used
+without confirming device and image compatibility.
 
-### Documentation
+## Credits / 致谢
 
-* [Quick Start Guide](https://openwrt.org/docs/guide-quick-start/start)
-* [User Guide](https://openwrt.org/docs/guide-user/start)
-* [Developer Documentation](https://openwrt.org/docs/guide-developer/start)
-* [Technical Reference](https://openwrt.org/docs/techref/start)
+- OpenWrt Project
+  https://github.com/openwrt/openwrt
 
-### Support Community
+- ImmortalWrt Project
+  https://github.com/immortalwrt/immortalwrt
 
-* [Forum](https://forum.openwrt.org): For usage, projects, discussions and hardware advise.
-* [Support Chat](https://webchat.oftc.net/#openwrt): Channel `#openwrt` on **oftc.net**.
+- FriendlyElec
+  https://www.friendlyelec.com/
 
-### Developer Community
+## License / 许可证
 
-* [Bug Reports](https://bugs.openwrt.org): Report bugs in OpenWrt
-* [Dev Mailing List](https://lists.openwrt.org/mailman/listinfo/openwrt-devel): Send patches
-* [Dev Chat](https://webchat.oftc.net/#openwrt-devel): Channel `#openwrt-devel` on **oftc.net**.
+The original upstream licensing and copyright notices
+are preserved.
 
-## License
+See the original OpenWrt documentation:
+[README.upstream.md](README.upstream.md)
 
-OpenWrt is licensed under GPL-2.0
+## Maintainer / 维护者
+
+Edward (hosonedward-glitch)
